@@ -1,0 +1,65 @@
+﻿GET http://localhost:5232/api/appointments
+
+###
+GET http://localhost:5232/api/appointments?status=Scheduled
+
+###
+GET http://localhost:5232/api/appointments?patientLastName=Kowalska
+
+###
+GET http://localhost:5232/api/appointments/1
+
+###
+GET http://localhost:5232/api/appointments/999
+
+###
+POST http://localhost:5232/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 2,
+  "appointmentDate": "2026-06-01T10:30:00",
+  "reason": "Control visit"
+}
+
+###
+POST http://localhost:5232/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 2,
+  "appointmentDate": "2020-01-01T10:00:00",
+  "reason": "Old visit"
+}
+
+###
+POST http://localhost:5232/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 2,
+  "idDoctor": 1,
+  "appointmentDate": "2026-06-01T10:30:00",
+  "reason": "Same time"
+}
+
+###
+PUT http://localhost:5232/api/appointments/1
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 1,
+  "appointmentDate": "2026-06-10T12:00:00",
+  "status": "Scheduled",
+  "reason": "Rescheduled consultation",
+  "internalNotes": "Patient asked for a later hour."
+}
+
+###
+DELETE http://localhost:5232/api/appointments/2
+
+###
+DELETE http://localhost:5232/api/appointments/4
